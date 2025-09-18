@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOT7 GALLERY</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shorcut icon" href="imgs/G7_logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/8a2489b13b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="gallery-wrap">
+        <i class="fa-solid fa-chevron-left" id="backBtn"></i>
+        <div class="gallery">
+            <div>
+                <span><img src="imgs/g7_all.jpeg" alt="g7"></span>
+                <span><img src="imgs/mark.jpeg" alt="mark"></span>
+                <span><img src="imgs/jaebeom.jpeg" alt="jaebeom"></span>
+                <span><img src="imgs/jackson.jpeg" alt="jackson"></span>
+            </div>
+            <div> 
+                <span><img src="imgs/jinyoung.jpeg" alt="jinyoung"></span>
+                <span><img src="imgs/youngjae.jpeg" alt="youngjae"></span>
+                <span><img src="imgs/bambam.jpeg" alt="jackson"></span>
+                <span><img src="imgs/yugyeom.jpeg" alt="yugyeom"></span>
+            </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" id="nextBtn"></i>
+    </div>
+    <script>
+        //Variables
+        const galleryContainer = document.querySelector(".gallery");
+        const backBtn = document.getElementById("backBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        //Event Listeners
+        galleryContainer.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            galleryContainer.scrollLeft += e.deltaY;
+            galleryContainer.style.scrollBehavior = "auto";
+        });
+
+        galleryContainer.addEventListener("keydown", (e) => {
+            e.preventDefault();
+            if(e.key === "ArrowRight"){
+                galleryContainer.style.scrollBehavior = "smooth";
+                galleryContainer.scrollLeft += 200;
+            }else if(e.key === "ArrowLeft"){
+                galleryContainer.style.scrollBehavior = "smooth";
+                galleryContainer.scrollLeft -= 200;
+            }
+        });
+
+        nextBtn.addEventListener("click", () =>{
+            galleryContainer.style.scrollBehavior = "smooth";
+            galleryContainer.scrollLeft += 1000;
+        });
+
+        backBtn.addEventListener("click", () =>{
+            galleryContainer.style.scrollBehavior = "smooth";
+            galleryContainer.scrollLeft -= 1000;
+        });
+
+    </script>
+</body>
+</html>
